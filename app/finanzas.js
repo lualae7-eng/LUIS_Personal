@@ -36,7 +36,7 @@ VISTAS.inicio = () => {
   if (S.ambito === 'proyectos') return inicioProyectos();
   const t = hoy();
   return encabezado(DIA_LARGO[dow(t)] + ' ' + fechaCorta(t), 'Hoy', 'Lo que haces todos los días, aunque nadie lo vea.') +
-    tareasDiarias() + practicaHoy() + inicioPersonal();
+    tareasDiarias() + porComprar() + practicaHoy() + inicioPersonal();
 };
 
 function inicioPersonal() {

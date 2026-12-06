@@ -205,3 +205,13 @@ test('práctica de meditación, guitarra e idioma se guarda y se lee', () => {
   assert.equal(p.Tecnicas[0].tipo, 'acorde');
   assert.equal(p.Lecturas[0].idioma, 'Inglés');
 });
+
+test('por comprar: se agrega y al comprarlo queda registrado con fecha', () => {
+  const { e, token } = listo();
+  e.post({ token, ops: [{ id: 'c1', tipo: 'put', hoja: 'Compras', fila: { id: 'k1', articulo: 'Cuerdas de guitarra', nota: '', creada: HOY, comprada: '' } }] });
+  assert.equal(e.get({ token }).personal.Compras[0].comprada, '');
+  e.post({ token, ops: [{ id: 'c2', tipo: 'put', hoja: 'Compras', fila: { id: 'k1', articulo: 'Cuerdas de guitarra', nota: '', creada: HOY, comprada: HOY } }] });
+  const c = e.get({ token }).personal.Compras;
+  assert.equal(c.length, 1, 'no duplica');
+  assert.equal(c[0].comprada, HOY);
+});

@@ -4,7 +4,7 @@
  */
 'use strict';
 
-const VERSION = '1.1.0';
+const VERSION = '1.2.0';
 const BLOQUEO_MS = 2 * 60 * 1000;
 
 /* ================================================================== */
@@ -21,7 +21,7 @@ const LS = {
 };
 
 const HOJAS = ['Habitos', 'Marcas', 'Ejercicios', 'Sesiones', 'Series',
-  'Alimentos', 'Comidas', 'Peso', 'Config', 'Rituales', 'RitualesHechos', 'Practicas', 'Canciones', 'Tecnicas', 'Lecturas'];
+  'Alimentos', 'Comidas', 'Peso', 'Config', 'Rituales', 'RitualesHechos', 'Practicas', 'Canciones', 'Tecnicas', 'Lecturas', 'Compras'];
 const vacias = () => Object.fromEntries(HOJAS.map(h => [h, []]));
 const HOJAS_FIN = ['Cuentas', 'Movimientos', 'Tarjetas', 'EstadosTarjeta', 'Convenios', 'Presupuestos', 'Proyectos', 'ProyectoProductos', 'Tareas'];
 const vaciasFin = () => Object.fromEntries(HOJAS_FIN.map(h => [h, []]));

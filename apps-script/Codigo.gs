@@ -31,13 +31,15 @@ const HOJAS = {
   Tecnicas: ['id', 'nombre', 'tipo', 'estado', 'notas', 'creada'],
   // Lecturas para el idioma.
   Lecturas: ['id', 'idioma', 'titulo', 'estado', 'notas', 'creada'],
+  // Lo que hace falta comprar. Al tacharlo se llena 'comprada' y deja de mostrarse.
+  Compras: ['id', 'articulo', 'nota', 'creada', 'comprada'],
   Archivo: ['id', 'tipo', 'fecha', 'json'],
   Ops: ['id', 'tipo', 'momento', 'resultado']
 };
 // Hojas que la app puede escribir con put/del. Archivo y Ops solo los toca el script.
 const ESCRIBIBLES = ['Habitos', 'Marcas', 'Ejercicios',
   'Sesiones', 'Series', 'Alimentos', 'Comidas', 'Peso', 'Config',
-  'Rituales', 'RitualesHechos', 'Practicas', 'Canciones', 'Tecnicas', 'Lecturas'];
+  'Rituales', 'RitualesHechos', 'Practicas', 'Canciones', 'Tecnicas', 'Lecturas', 'Compras'];
 // Hojas que la app lee.
 const LEGIBLES = ESCRIBIBLES;
 
