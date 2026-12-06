@@ -370,3 +370,6 @@ body[data-ambito="proyectos"] .fab { background: var(--warn); }
 .grafica text { font: 500 10px var(--sans); fill: var(--t3); }
 .sel { width: 100%; min-height: 48px; padding: 0 14px; border-radius: var(--r-md); border: 1px solid var(--line); background: var(--s2); color: var(--t1); font-size: 17px; }
 .tarea.hecha b { text-decoration: line-through; color: var(--t3); }
+
+/* Solo para lectores de pantalla */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

@@ -290,3 +290,38 @@ FORM.item = form => {
   else put(hoja, Object.assign(base, { nombre, tipo: form.dataset.tipo || 'tecnica', estado: 'aprendiendo' }));
   cerrarHoja(); render({ forzar: true });
 };
+
+/* ================================================================== */
+/* Por comprar: se escribe, se tacha al comprarlo y desaparece         */
+/* ================================================================== */
+
+const pendientesCompra = () => S.p.Compras.filter(c => !c.comprada).sort((a, b) => String(a.creada).localeCompare(String(b.creada)));
+
+function porComprar() {
+  const lista = pendientesCompra();
+  return `<section class="card" aria-labelledby="t-compras">
+    <div class="card-tit"><h2 id="t-compras">Por comprar</h2><span class="meta">${lista.length || ''}</span></div>
+    <div class="lista">${lista.length ? lista.map(c => `<button type="button" class="fila" data-a="comprado" data-id="${esc(c.id)}">
+      <span class="check"><svg class="ico"><use href="#i-check"/></svg></span>
+      <span class="txt"><b>${esc(c.articulo)}</b>${c.nota ? `<small>${esc(c.nota)}</small>` : ''}</span></button>`).join('')
+      : '<p class="vacio">No te hace falta nada.</p>'}</div>
+    <form class="form" data-form="compra" style="margin-top:10px;grid-template-columns:1fr auto;align-items:end">
+      <label class="campo"><span class="sr">Qué te hace falta</span><input id="f-compra" placeholder="Qué te hace falta" autocomplete="off" enterkeyhint="done"></label>
+      <button type="submit" class="btn" style="min-width:96px">Agregar</button></form>
+  </section>`;
+}
+FORM.compra = () => {
+  const t = $('#f-compra').value.trim();
+  if (!t) return error('f-compra', 'Escribe qué te hace falta');
+  put('Compras', { id: uid(), articulo: t, nota: '', creada: new Date().toISOString(), comprada: '' });
+  render({ forzar: true });
+  setTimeout(() => $('#f-compra')?.focus(), 50); // para anotar varias seguidas
+};
+A.comprado = el => {
+  const c = S.p.Compras.find(x => x.id === el.dataset.id);
+  if (!c) return;
+  el.classList.add('hecho');
+  put('Compras', Object.assign({}, c, { comprada: hoy() }));
+  setTimeout(() => render({ forzar: true }), 350); // se ve tachado un instante y se va
+  avisar(c.articulo + ' comprado', { accion: 'Deshacer', alAccion: () => { put('Compras', Object.assign({}, c, { comprada: '' })); render({ forzar: true }); } });
+};
